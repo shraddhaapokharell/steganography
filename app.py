@@ -19,10 +19,11 @@ import numpy as np
 
 from stego import audio, crypto, dsss, frame
 
-INPUT = Path("audio/input")
-OUTPUT = Path("audio/output")
-RESULTS = Path("audio/results.csv")
-PLOTS = Path("audio/plots")
+BASE = Path(__file__).resolve().parent  # the folder that holds app.py
+INPUT = BASE / "audio/input"
+OUTPUT = BASE / "audio/output"
+RESULTS = BASE / "audio/results.csv"
+PLOTS = BASE / "audio/plots"
 OVERHEAD = 48  # 4 header + 16 salt + 12 IV + 16 tag
 
 
@@ -225,7 +226,7 @@ def cmd_plot(args):
     original, stego, rate, path = load_pair(args.original, args.stego)
     target = PLOTS / f"{path.stem}.png"
     plot_comparison(original, stego, rate, f"{Path(args.original).name} vs {path.name}", target)
-    print(f"Plot saved: {target}")
+    print(f"Plot saved: {target.resolve()}")
 
 
 def choose(folder):

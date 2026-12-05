@@ -1,9 +1,5 @@
 """Waveform and spectrogram comparison of an original and a stego file."""
 
-import matplotlib
-
-matplotlib.use("Agg")  # save to a file without opening a window
-
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -47,4 +43,5 @@ def plot_comparison(original, stego, rate, title, target):
     figure.suptitle(title)
     target.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(target, dpi=150)
+    plt.show()  # opens a window; close it to continue
     plt.close(figure)
